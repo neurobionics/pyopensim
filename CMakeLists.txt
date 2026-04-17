@@ -910,7 +910,10 @@ if(PYOPENSIM_BUILD_WITH_OPENSIM)
     endif()
 endif()
 
-# Install stub files for IDE support
-install(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/stubs/pyopensim/"
+# Install stub files for IDE support.
+# Install from the committed source stubs so wheels always ship them, even
+# when the optional regeneration step in generate_stubs.py is skipped or
+# fails (e.g. because the freshly built module cannot be imported yet).
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/src/pyopensim/"
     DESTINATION "${CMAKE_INSTALL_PREFIX}/pyopensim-stubs"
     FILES_MATCHING PATTERN "*.pyi")
